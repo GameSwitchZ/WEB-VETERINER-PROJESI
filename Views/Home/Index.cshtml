@@ -1,8 +1,239 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="home-page">
+
+    <!-- Karşılama Alanı -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6">
+                    <span class="hero-eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        ManusVet Veteriner Kliniği
+                    </span>
+
+                    <h1>
+                        Onlar bizim
+                        <span class="hero-highlight">en değerli</span>
+                        dostlarımız.
+                    </h1>
+
+                    <p class="hero-description">
+                        Evcil dostlarınızın sağlığı ve mutluluğu için
+                        sevgi dolu bir yaklaşım. ManusVet ile onların
+                        sağlık yolculuğunu birlikte takip edelim.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#hizmetler" class="btn btn-manus-primary">
+                            Hizmetlerimizi Keşfedin
+                            <span aria-hidden="true">→</span>
+                        </a>
+
+                        <a href="#neden-manusvet" class="btn btn-manus-outline">
+                            Bizi Tanıyın
+                        </a>
+                    </div>
+
+                    <div class="hero-note">
+                        <span class="hero-note-icon">♥</span>
+                        <span>Her pati için sevgi, her dost için özen.</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="hero-visual">
+                        <div class="hero-visual-card">
+
+                            <div class="hero-visual-top">
+                                <span>MANUSVET</span>
+                                <span class="hero-paw-mark">🐾</span>
+                            </div>
+
+                            <div class="hero-illustration" aria-hidden="true">
+                                <span class="hero-dog">🐶</span>
+                                <span class="hero-cat">🐱</span>
+                            </div>
+
+                            <div class="hero-visual-bottom">
+                                <span>SEVGİYLE VE GÜVENLE</span>
+                                <strong>Sağlıklı patiler,<br />mutlu yarınlar.</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="hero-floating-note">
+                            <span class="floating-heart">♡</span>
+                            <div>
+                                <strong>Önce sevgi</strong>
+                                <span>Her zaman dostlarımızın yanında.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Kısa Tanıtım Alanı -->
+    <section class="trust-section">
+        <div class="container">
+            <div class="row text-center g-4">
+
+                <div class="col-md-4">
+                    <div class="trust-item">
+                        <span>♥</span>
+                        <strong>Sevgi Odaklı Yaklaşım</strong>
+                        <p>Her cana değer veren bir anlayış.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="trust-item">
+                        <span>✚</span>
+                        <strong>Sağlık ve Bakım</strong>
+                        <p>Dostlarımızın sağlığını önemsiyoruz.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="trust-item">
+                        <span>🐾</span>
+                        <strong>Kolay Takip</strong>
+                        <p>Sağlık süreçlerini düzenli takip edin.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Hizmetler Alanı -->
+    <section class="services-section" id="hizmetler">
+        <div class="container">
+
+            <div class="section-heading text-center">
+                <span class="section-kicker">HİZMETLERİMİZ</span>
+                <h2>Dostlarımız için neler yapıyoruz?</h2>
+                <p>
+                    Evcil hayvanların sağlıklı ve mutlu bir yaşam sürmesi
+                    için ihtiyaç duyabilecekleri temel hizmetler.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">🩺</div>
+                        <h3>Genel Muayene</h3>
+                        <p>
+                            Evcil dostlarımızın genel sağlık durumlarının
+                            değerlendirilmesi ve takip edilmesi.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">💉</div>
+                        <h3>Aşı ve Koruyucu Sağlık</h3>
+                        <p>
+                            Aşı takvimi ve koruyucu sağlık süreçlerinin
+                            düzenli olarak takip edilmesi.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">🐕</div>
+                        <h3>Bakım ve Danışmanlık</h3>
+                        <p>
+                            Beslenme, bakım ve günlük yaşam konularında
+                            bilgilendirme ve danışmanlık.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Neden ManusVet Alanı -->
+    <section class="why-section" id="neden-manusvet">
+        <div class="container">
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-5">
+                    <div class="why-visual">
+                        <span class="why-paw">🐾</span>
+                        <h2>Çünkü onlar sadece bir evcil hayvan değil.</h2>
+                        <p>Onlar ailemizin bir parçası.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <span class="section-kicker">NEDEN MANUSVET?</span>
+                    <h2 class="why-heading">
+                        Sağlık süreçlerini tek bir yerde takip edin.
+                    </h2>
+
+                    <p class="why-description">
+                        ManusVet, veteriner kliniği süreçlerini daha düzenli
+                        ve kolay yönetebilmek amacıyla geliştirilmiş bir
+                        veteriner takip ve randevu yönetim sistemidir.
+                    </p>
+
+                    <div class="why-feature">
+                        <span class="feature-check">✓</span>
+                        <div>
+                            <strong>Hasta Takibi</strong>
+                            <p>Evcil hayvanların bilgilerini ve sağlık geçmişlerini takip edin.</p>
+                        </div>
+                    </div>
+
+                    <div class="why-feature">
+                        <span class="feature-check">✓</span>
+                        <div>
+                            <strong>Randevu Yönetimi</strong>
+                            <p>Veteriner hekim ve randevu süreçlerini düzenleyin.</p>
+                        </div>
+                    </div>
+
+                    <div class="why-feature">
+                        <span class="feature-check">✓</span>
+                        <div>
+                            <strong>Aşı Kayıtları</strong>
+                            <p>Aşı bilgilerini ve uygulama tarihlerini kayıt altında tutun.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Alt Çağrı Alanı -->
+    <section class="appointment-section" id="randevu">
+        <div class="container">
+            <div class="appointment-content text-center">
+                <span class="appointment-icon">🐾</span>
+                <h2>Dostunuzun sağlığı için ilk adımı atın.</h2>
+                <p>
+                    ManusVet ile veteriner kliniği süreçlerini daha kolay
+                    ve düzenli yönetmeye hazır olun.
+                </p>
+                <a href="#hizmetler" class="btn btn-appointment">
+                    Hizmetlerimizi İnceleyin
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
 </div>
