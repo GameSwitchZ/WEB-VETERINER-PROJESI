@@ -2,3 +2,8 @@
 .vs/
 bin/
 obj/
+
+# SQLite database dosyaları yerel klasörde kalsın
+*.db
+*.db-shm
+*.db-wal
