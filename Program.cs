@@ -24,6 +24,12 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>()
 
 var app = builder.Build();
 
+// Varsayılan Identity rollerini oluşturmak için gerekli
+using (var scope = app.Services.CreateScope())
+{
+    await IdentityRoleSeeder.SeedAsync(scope.ServiceProvider);
+}
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
