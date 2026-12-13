@@ -528,3 +528,76 @@ body {
         padding: 65px 0;
     }
 }
+
+
+/*  MANUSVET KULLANICI GİRİŞ VE KAYIT SAYFALARI */
+
+
+.account-section {
+    min-height: 72vh;
+    display: flex;
+    align-items: center;
+    padding: 70px 0;
+    background-color: #f6faf7;
+}
+
+.account-card {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 38px;
+    border: 1px solid #e4eee7;
+    border-radius: 22px;
+    background-color: #ffffff;
+    box-shadow: 0 15px 45px rgba(45, 95, 65, 0.08);
+}
+
+    .account-card h1 {
+        margin-bottom: 10px;
+        color: #263f32;
+        font-size: 32px;
+        font-weight: 800;
+    }
+
+    .account-card .form-label {
+        color: #345b44;
+        font-weight: 600;
+    }
+
+    .account-card .form-control {
+        padding: 12px 14px;
+        border: 1px solid #dce8df;
+        border-radius: 9px;
+    }
+
+        .account-card .form-control:focus {
+            border-color: #65a57e;
+            box-shadow: 0 0 0 0.2rem rgba(75, 155, 112, 0.13);
+        }
+
+.account-link {
+    margin-left: 5px;
+    color: #438c64;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+    .account-link:hover {
+        color: #286443;
+        text-decoration: underline;
+    }
+
+@media (max-width: 576px) {
+    .account-section {
+        padding: 45px 15px;
+    }
+
+    .account-card {
+        padding: 27px 21px;
+    }
+
+        .account-card h1 {
+            font-size: 27px;
+        }
+}
+

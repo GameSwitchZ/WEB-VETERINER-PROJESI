@@ -1,0 +1,80 @@
+﻿@model VeterinerKlinikTakip.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+
+<section class="account-section">
+    <div class="container">
+        <div class="account-card">
+
+            <div class="text-center mb-4">
+                <span class="section-kicker">MANUSVET'E KATIL</span>
+                <h1>Hesap Oluştur</h1>
+                <p class="text-muted">
+                    Dostlarınızın sağlık yolculuğunu birlikte takip edelim.
+                </p>
+            </div>
+
+            <form asp-controller="Account" asp-action="Register" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger small mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email"
+                           type="email"
+                           class="form-control"
+                           autocomplete="email"
+                           placeholder="ornek@mail.com" />
+                    <span asp-validation-for="Email"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password"
+                           class="form-control"
+                           autocomplete="new-password"
+                           placeholder="Şifrenizi giriniz" />
+                    <span asp-validation-for="Password"
+                          class="text-danger small"></span>
+                    <small class="text-muted">
+                        Şifreniz büyük harf, küçük harf, rakam ve özel karakter içermelidir.
+                    </small>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="ConfirmPassword" class="form-label"></label>
+                    <input asp-for="ConfirmPassword"
+                           class="form-control"
+                           autocomplete="new-password"
+                           placeholder="Şifrenizi tekrar giriniz" />
+                    <span asp-validation-for="ConfirmPassword"
+                          class="text-danger small"></span>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-manus-primary w-100">
+                    Hesap Oluştur
+                </button>
+
+            </form>
+
+            <div class="text-center mt-4">
+                <span class="text-muted">Zaten hesabınız var mı?</span>
+                <a asp-controller="Account"
+                   asp-action="Login"
+                   class="account-link">
+                    Giriş Yap
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
