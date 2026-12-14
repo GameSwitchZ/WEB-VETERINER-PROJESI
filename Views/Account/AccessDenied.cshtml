@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Erişim Reddedildi";
+}
+
+<section class="role-dashboard-section">
+    <div class="container">
+        <div class="role-dashboard-card access-denied-card">
+            <div class="role-dashboard-icon">🔒</div>
+            <h1>Erişim Yetkiniz Bulunmuyor</h1>
+            <p>
+                Bu sayfayı görüntülemek için yeterli yetkiye
+                sahip değilsiniz.
+            </p>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-manus-primary mt-3">
+                Ana Sayfaya Dön
+            </a>
+        </div>
+    </div>
+</section>

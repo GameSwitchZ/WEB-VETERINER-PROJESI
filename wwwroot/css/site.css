@@ -601,3 +601,74 @@ body {
         }
 }
 
+/* MANUSVET ROL TABANLI PANELLER */
+
+.role-dashboard-section {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    padding: 75px 0;
+    background-color: #f6faf7;
+}
+
+.role-dashboard-card {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 50px 40px;
+    border: 1px solid #e4eee7;
+    border-radius: 22px;
+    background-color: #ffffff;
+    box-shadow: 0 15px 45px rgba(45, 95, 65, 0.08);
+    text-align: center;
+}
+
+.role-dashboard-icon {
+    margin: 22px 0;
+    font-size: 58px;
+}
+
+.role-dashboard-card h1 {
+    margin-bottom: 17px;
+    color: #263f32;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.role-dashboard-card p {
+    max-width: 550px;
+    margin: 0 auto;
+    color: #829087;
+    line-height: 1.8;
+}
+
+.role-label {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 8px 17px;
+    border-radius: 30px;
+    background-color: #e6f4eb;
+    color: #438c64;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.access-denied-card {
+    border-color: #f1e3df;
+}
+
+@media (max-width: 576px) {
+    .role-dashboard-section {
+        padding: 45px 15px;
+    }
+
+    .role-dashboard-card {
+        padding: 35px 22px;
+    }
+
+        .role-dashboard-card h1 {
+            font-size: 26px;
+        }
+}
+
+

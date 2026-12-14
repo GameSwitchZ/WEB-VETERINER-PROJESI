@@ -21,14 +21,33 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddDefaultTokenProviders();
 
+// Giriş ve erişim reddi yönlendirmeleri
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+    options.AccessDeniedPath = "/Account/AccessDenied";
+    options.SlidingExpiration = true;
+});
+
 
 var app = builder.Build();
 
 // Varsayılan Identity rollerini oluşturmak için gerekli
+
 using (var scope = app.Services.CreateScope())
 {
-    await IdentityRoleSeeder.SeedAsync(scope.ServiceProvider);
+    var serviceProvider = scope.ServiceProvider;
+
+    // Önce roller oluşturulur.
+    await IdentityRoleSeeder.SeedAsync(serviceProvider);
+
+    // Ardından Admin hesabı oluşturulur.
+    await AdminSeeder.SeedAsync(
+        serviceProvider,
+        app.Configuration
+    );
 }
+
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
