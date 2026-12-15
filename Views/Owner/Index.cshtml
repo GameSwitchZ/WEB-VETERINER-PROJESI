@@ -1,0 +1,63 @@
+﻿@model VeterinerKlinikTakip.Models.Owner
+
+@{
+    ViewData["Title"] = "Profilim";
+}
+
+<section class="account-section">
+    <div class="container">
+        <div class="account-card owner-profile-card">
+
+            <div class="text-center mb-4">
+                <span class="section-kicker">MANUSVET HESABIM</span>
+                <h1>Profilim</h1>
+                <p class="text-muted">Kişisel bilgilerinizi buradan yönetebilirsiniz.</p>
+            </div>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            <div class="profile-information">
+                <div>
+                    <span>Ad Soyad</span>
+                    <strong>@Model.FirstName @Model.LastName</strong>
+                </div>
+
+                <div>
+                    <span>E-posta</span>
+                    <strong>@Model.Email</strong>
+                </div>
+
+                <div>
+                    <span>Telefon</span>
+                    <strong>@Model.PhoneNumber</strong>
+                </div>
+
+                <div>
+                    <span>Adres</span>
+                    <strong>@(Model.Address ?? "Belirtilmemiş")</strong>
+                </div>
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+                <a asp-action="Edit" class="btn btn-manus-primary">
+                    Profili Düzenle
+                </a>
+
+                <a asp-controller="Pet" asp-action="Index"
+                   class="btn btn-manus-outline">
+                    Evcil Hayvanlarım
+                </a>
+
+                <a asp-action="Delete" class="btn btn-outline-danger">
+                    Profilimi Sil
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>

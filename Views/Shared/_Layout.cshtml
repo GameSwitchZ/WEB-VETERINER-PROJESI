@@ -78,6 +78,17 @@
                                     Panelim
                                 </a>
                             </li>
+                            
+                            @if (User.IsInRole("Member"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="Pet"
+                                       asp-action="Index">
+                                        Evcil Hayvanlarım
+                                    </a>
+                                </li>
+                            }
 
                             <li class="nav-item">
                                 <form asp-controller="Account"

@@ -1,5 +1,8 @@
 ﻿
+
+
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Identity;
 
 namespace VeterinerKlinikTakip.Models
 {
@@ -25,6 +28,12 @@ namespace VeterinerKlinikTakip.Models
 
         [StringLength(250)]
         public string? Address { get; set; }
+
+        // Profilin hangi Identity kullanıcısına ait olduğunu tutar.
+        [Required]
+        public string IdentityUserId { get; set; } = string.Empty;
+
+        public IdentityUser IdentityUser { get; set; } = null!;
 
         public ICollection<Pet> Pets { get; set; } = new List<Pet>();
     }

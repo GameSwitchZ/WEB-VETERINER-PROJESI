@@ -1,0 +1,64 @@
+﻿@model VeterinerKlinikTakip.Models.Pet
+
+@{
+    ViewData["Title"] = "Hayvan Detayları";
+}
+
+<section class="account-section">
+    <div class="container">
+        <div class="account-card">
+
+            <div class="text-center mb-4">
+                <div class="role-dashboard-icon">🐾</div>
+                <h1>@Model.Name</h1>
+                <p class="text-muted">Evcil Hayvan Bilgileri</p>
+            </div>
+
+            <div class="profile-information">
+
+                <div>
+                    <span>Tür</span>
+                    <strong>@Model.Species</strong>
+                </div>
+
+                <div>
+                    <span>Irk</span>
+                    <strong>@(Model.Breed ?? "Belirtilmemiş")</strong>
+                </div>
+
+                <div>
+                    <span>Doğum Tarihi</span>
+                    <strong>
+                        @(Model.DateOfBirth?.ToString("dd.MM.yyyy") ?? "Belirtilmemiş")
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Cinsiyet</span>
+                    <strong>@(Model.Gender ?? "Belirtilmemiş")</strong>
+                </div>
+
+                <div>
+                    <span>Kilo</span>
+                    <strong>
+                        @(Model.WeightKg.HasValue ? Model.WeightKg + " kg" : "Belirtilmemiş")
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+                <a asp-action="Edit" asp-route-id="@Model.Id"
+                   class="btn btn-manus-primary">
+                    Bilgileri Düzenle
+                </a>
+
+                <a asp-action="Index"
+                   class="btn btn-manus-outline">
+                    Listeye Dön
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>

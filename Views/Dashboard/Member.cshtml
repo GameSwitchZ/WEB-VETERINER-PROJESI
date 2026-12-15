@@ -5,14 +5,34 @@
 <section class="role-dashboard-section">
     <div class="container">
         <div class="role-dashboard-card">
+
             <span class="section-kicker">MANUSVET ÜYE</span>
+
             <div class="role-dashboard-icon">🐾</div>
+
             <h1>Üye Paneline Hoş Geldiniz</h1>
+
             <p>
                 Evcil dostlarınızın bilgilerini, aşı kayıtlarını
                 ve randevularını bu panel üzerinden takip edebileceksiniz.
             </p>
+
+            <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+
+                <a asp-controller="Owner" asp-action="Index"
+                   class="btn btn-manus-primary">
+                    Profilim
+                </a>
+
+                <a asp-controller="Pet" asp-action="Index"
+                   class="btn btn-manus-outline">
+                    Evcil Hayvanlarım
+                </a>
+
+            </div>
+
             <span class="role-label">MEMBER</span>
+
         </div>
     </div>
 </section>

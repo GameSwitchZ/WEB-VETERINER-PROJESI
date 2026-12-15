@@ -671,4 +671,68 @@ body {
         }
 }
 
+/* 
+   MANUSVET PROFİL VE EVCLİ HAYVAN ALANI
+*/
+
+.profile-information {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    text-align: left;
+}
+
+    .profile-information div {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding-bottom: 13px;
+        border-bottom: 1px solid #edf2ee;
+    }
+
+    .profile-information span {
+        color: #89958d;
+        font-size: 13px;
+    }
+
+    .profile-information strong {
+        color: #345b44;
+        font-size: 15px;
+    }
+
+.owner-profile-card {
+    max-width: 520px;
+}
+
+.pet-card {
+    display: flex;
+    flex-direction: column;
+}
+
+    .pet-card p {
+        margin-bottom: 6px;
+    }
+
+        .pet-card p strong {
+            color: #345b44;
+        }
+
+    .pet-card .service-icon {
+        flex-shrink: 0;
+    }
+
+    .pet-card .btn {
+        transition: transform 0.2s ease;
+    }
+
+        .pet-card .btn:hover {
+            transform: translateY(-2px);
+        }
+
+@media (max-width: 576px) {
+    .owner-profile-card {
+        padding: 27px 21px;
+    }
+}
+
 

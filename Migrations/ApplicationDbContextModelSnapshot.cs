@@ -332,6 +332,10 @@ namespace VeterinerKlinikTakip.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("IdentityUserId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("LastName")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -342,6 +346,9 @@ namespace VeterinerKlinikTakip.Migrations
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("IdentityUserId")
+                        .IsUnique();
 
                     b.ToTable("Owners");
                 });
@@ -374,6 +381,9 @@ namespace VeterinerKlinikTakip.Migrations
                     b.Property<string>("Species")
                         .IsRequired()
                         .HasMaxLength(40)
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("WeightKg")
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
@@ -580,6 +590,17 @@ namespace VeterinerKlinikTakip.Migrations
                         .IsRequired();
 
                     b.Navigation("Clinic");
+                });
+
+            modelBuilder.Entity("VeterinerKlinikTakip.Models.Owner", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "IdentityUser")
+                        .WithOne()
+                        .HasForeignKey("VeterinerKlinikTakip.Models.Owner", "IdentityUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("IdentityUser");
                 });
 
             modelBuilder.Entity("VeterinerKlinikTakip.Models.Pet", b =>

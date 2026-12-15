@@ -29,5 +29,24 @@ namespace VeterinerKlinikTakip.Data
         public DbSet<VaccinationRecord> VaccinationRecords { get; set; } = null!;
 
         public DbSet<VetNote> VetNotes { get; set; } = null!;
+
+
+        protected override void OnModelCreating(ModelBuilder builder)
+        {
+            base.OnModelCreating(builder);
+
+            // Bir Owner yalnızca bir Identity kullanıcısına bağlıdır.
+            builder.Entity<Owner>()
+                .HasOne(owner => owner.IdentityUser)
+                .WithOne()
+                .HasForeignKey<Owner>(owner => owner.IdentityUserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Aynı Identity kullanıcısı için ikinci Owner oluşturulamaz.
+            builder.Entity<Owner>()
+                .HasIndex(owner => owner.IdentityUserId)
+                .IsUnique();
+        }
+
     }
 }
