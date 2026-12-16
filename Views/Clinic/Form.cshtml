@@ -1,0 +1,72 @@
+﻿@model VeterinerKlinikTakip.ViewModels.ClinicFormViewModel
+
+@{
+    ViewData["Title"] = ViewData["FormTitle"] ?? "Klinik Ekle";
+    var formAction = ViewData["FormAction"]?.ToString() ?? "Create";
+}
+
+<section class="account-section">
+    <div class="container">
+        <div class="account-card">
+
+            <div class="text-center mb-4">
+                <span class="section-kicker">MANUSVET YÖNETİM</span>
+                <h1>@ViewData["Title"]</h1>
+            </div>
+
+            <form asp-action="@formAction"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger small mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Address" class="form-label"></label>
+                    <textarea asp-for="Address" class="form-control" rows="2"></textarea>
+                    <span asp-validation-for="Address" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="OpeningHours" class="form-label"></label>
+                    <input asp-for="OpeningHours" class="form-control"
+                           placeholder="Örn. Hafta içi 09:00 - 18:00" />
+                    <span asp-validation-for="OpeningHours" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-manus-primary w-100">
+                    Kaydet
+                </button>
+
+                <a asp-action="Index" class="btn btn-manus-outline w-100 mt-2">
+                    Vazgeç
+                </a>
+
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

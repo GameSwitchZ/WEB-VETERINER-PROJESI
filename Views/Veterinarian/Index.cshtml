@@ -1,0 +1,86 @@
+﻿@model IEnumerable<VeterinerKlinikTakip.Models.Veterinarian>
+
+@{
+    ViewData["Title"] = "Veteriner Yönetimi";
+}
+
+<section class="services-section">
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <span class="section-kicker">MANUSVET YÖNETİM</span>
+                <h1 class="fw-bold">Veteriner Hekimler</h1>
+            </div>
+
+            <a asp-action="Create" class="btn btn-manus-primary">
+                + Veteriner Ekle
+            </a>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-warning">@TempData["ErrorMessage"]</div>
+        }
+
+        <div class="table-responsive bg-white rounded-4 shadow-sm p-3">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Ad Soyad</th>
+                        <th>Uzmanlık</th>
+                        <th>E-posta</th>
+                        <th>Telefon</th>
+                        <th>Klinik</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var vet in Model)
+                    {
+                        <tr>
+                            <td><strong>@vet.FirstName @vet.LastName</strong></td>
+                            <td>@(vet.Specialization ?? "-")</td>
+                            <td>@vet.Email</td>
+                            <td>@(vet.PhoneNumber ?? "-")</td>
+                            <td>@vet.Clinic.Name</td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <a asp-action="Edit"
+                                       asp-route-id="@vet.Id"
+                                       class="btn btn-sm btn-outline-success">
+                                        Düzenle
+                                    </a>
+
+                                    <form asp-action="Delete"
+                                          asp-route-id="@vet.Id"
+                                          method="post"
+                                          onsubmit="return confirm('Bu veteriner kaydını silmek istiyor musunuz?');">
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger">
+                                            Sil
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            @if (!Model.Any())
+            {
+                <p class="text-center text-muted my-4">
+                    Henüz veteriner kaydı bulunmuyor.
+                </p>
+            }
+        </div>
+
+    </div>
+</section>

@@ -1,0 +1,82 @@
+﻿@model VeterinerKlinikTakip.ViewModels.VeterinarianFormViewModel
+
+@{
+    ViewData["Title"] = ViewData["FormTitle"] ?? "Veteriner Ekle";
+    var formAction = ViewData["FormAction"]?.ToString() ?? "Create";
+}
+
+<section class="account-section">
+    <div class="container">
+        <div class="account-card">
+
+            <div class="text-center mb-4">
+                <span class="section-kicker">MANUSVET YÖNETİM</span>
+                <h1>@ViewData["Title"]</h1>
+            </div>
+
+            <form asp-action="@formAction"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger small mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="FirstName" class="form-label"></label>
+                    <input asp-for="FirstName" class="form-control" />
+                    <span asp-validation-for="FirstName" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="LastName" class="form-label"></label>
+                    <input asp-for="LastName" class="form-control" />
+                    <span asp-validation-for="LastName" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Specialization" class="form-label"></label>
+                    <input asp-for="Specialization" class="form-control"
+                           placeholder="Örn. Cerrahi, Dermatoloji" />
+                    <span asp-validation-for="Specialization" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="ClinicId" class="form-label"></label>
+                    <select asp-for="ClinicId"
+                            asp-items="ViewBag.Clinics"
+                            class="form-select">
+                        <option value="">Klinik seçiniz</option>
+                    </select>
+                    <span asp-validation-for="ClinicId" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-manus-primary w-100">
+                    Kaydet
+                </button>
+
+                <a asp-action="Index" class="btn btn-manus-outline w-100 mt-2">
+                    Vazgeç
+                </a>
+
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

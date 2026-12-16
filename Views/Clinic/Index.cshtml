@@ -1,0 +1,91 @@
+﻿@model IEnumerable<VeterinerKlinikTakip.Models.Clinic>
+
+@{
+    ViewData["Title"] = "Klinik Yönetimi";
+}
+
+<section class="services-section">
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <span class="section-kicker">MANUSVET YÖNETİM</span>
+                <h1 class="fw-bold">Klinikler</h1>
+            </div>
+
+            <a asp-action="Create" class="btn btn-manus-primary">
+                + Klinik Ekle
+            </a>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-warning">
+                @TempData["ErrorMessage"]
+            </div>
+        }
+
+        <div class="table-responsive bg-white rounded-4 shadow-sm p-3">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Klinik</th>
+                        <th>Telefon</th>
+                        <th>E-posta</th>
+                        <th>Çalışma Saatleri</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var clinic in Model)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@clinic.Name</strong>
+                                <div class="small text-muted">@clinic.Address</div>
+                            </td>
+                            <td>@clinic.PhoneNumber</td>
+                            <td>@(clinic.Email ?? "-")</td>
+                            <td>@(clinic.OpeningHours ?? "-")</td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <a asp-action="Edit"
+                                       asp-route-id="@clinic.Id"
+                                       class="btn btn-sm btn-outline-success">
+                                        Düzenle
+                                    </a>
+
+                                    <form asp-action="Delete"
+                                          asp-route-id="@clinic.Id"
+                                          method="post"
+                                          onsubmit="return confirm('Bu kliniği silmek istiyor musunuz?');">
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger">
+                                            Sil
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            @if (!Model.Any())
+            {
+                <p class="text-center text-muted my-4">
+                    Henüz klinik kaydı bulunmuyor.
+                </p>
+            }
+        </div>
+
+    </div>
+</section>

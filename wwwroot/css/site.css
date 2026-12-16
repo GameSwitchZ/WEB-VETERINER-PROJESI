@@ -736,3 +736,29 @@ body {
 }
 
 
+
+/* 
+   MANUSVET ADMIN YÖNETİM ALANI
+ */
+
+.admin-dashboard-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+    .admin-dashboard-links .btn {
+        min-width: 180px;
+    }
+
+@media (max-width: 576px) {
+    .admin-dashboard-links {
+        flex-direction: column;
+    }
+
+        .admin-dashboard-links .btn {
+            width: 100%;
+        }
+}
