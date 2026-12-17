@@ -1,0 +1,65 @@
+﻿@model IEnumerable<VeterinerKlinikTakip.Models.VetNote>
+
+@{
+    ViewData["Title"] = "Muayene Notları";
+}
+
+<section class="services-section">
+    <div class="container">
+
+        <div class="mb-4">
+            <span class="section-kicker">MANUSVET SAĞLIK KAYITLARI</span>
+            <h1 class="fw-bold">Muayene Notları</h1>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-warning">
+                @TempData["ErrorMessage"]
+            </div>
+        }
+
+        <div class="row g-4">
+            @foreach (var note in Model)
+            {
+                <div class="col-md-6">
+                    <div class="service-card h-100">
+                        <h3>@note.Pet.Name</h3>
+
+                        <p class="text-muted">
+                            Veteriner:
+                            @note.Veterinarian.FirstName
+                            @note.Veterinarian.LastName
+                        </p>
+
+                        <p>
+                            <strong>Tarih:</strong>
+                            @note.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                        </p>
+
+                        <hr />
+
+                        <p>@note.Content</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="account-card text-center">
+                <p class="text-muted mb-0">
+                    Henüz muayene notu bulunmuyor.
+                </p>
+            </div>
+        }
+
+    </div>
+</section>

@@ -30,6 +30,19 @@ namespace VeterinerKlinikTakip.ViewModels
         [Display(Name = "Uzmanlık Alanı")]
         public string? Specialization { get; set; }
 
+        [Required]
+        [StringLength(30)]
+        [Display(Name = "Çalışma Günleri")]
+        public string WorkingDays { get; set; } = "1,2,3,4,5";
+
+        [Required]
+        [Display(Name = "Başlangıç Saati")]
+        public string StartTime { get; set; } = "09:00";
+
+        [Required]
+        [Display(Name = "Bitiş Saati")]
+        public string EndTime { get; set; } = "17:00";
+
         [Range(1, int.MaxValue,
             ErrorMessage = "Bir klinik seçiniz.")]
         [Display(Name = "Klinik")]

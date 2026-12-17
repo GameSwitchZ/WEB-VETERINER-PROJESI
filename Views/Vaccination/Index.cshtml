@@ -1,0 +1,100 @@
+﻿@model IEnumerable<VeterinerKlinikTakip.Models.VaccinationRecord>
+
+@{
+    ViewData["Title"] = "Aşı Takvimi";
+}
+
+<section class="services-section">
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <span class="section-kicker">MANUSVET SAĞLIK KAYITLARI</span>
+                <h1 class="fw-bold">@ViewBag.PetName - Aşı Takvimi</h1>
+            </div>
+
+            @if (ViewBag.CanManage == true)
+            {
+                <a asp-action="Create"
+                   asp-route-petId="@ViewBag.PetId"
+                   class="btn btn-manus-primary">
+                    + Aşı Kaydı Ekle
+                </a>
+            }
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        <div class="table-responsive bg-white rounded-4 shadow-sm p-3">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Aşı</th>
+                        <th>Uygulama Tarihi</th>
+                        <th>Sonraki Doz</th>
+                        <th>Notlar</th>
+                        @if (ViewBag.CanManage == true)
+                        {
+                            <th>İşlemler</th>
+                        }
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var record in Model)
+                    {
+                        <tr>
+                            <td><strong>@record.VaccineName</strong></td>
+                            <td>@record.AdministeredAt.ToString("dd.MM.yyyy")</td>
+                            <td>
+                                @(record.NextDueAt?.ToString("dd.MM.yyyy") ?? "-")
+                            </td>
+                            <td>@(record.Notes ?? "-")</td>
+
+                            @if (ViewBag.CanManage == true)
+                            {
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <a asp-action="Edit"
+                                           asp-route-id="@record.Id"
+                                           class="btn btn-sm btn-outline-success">
+                                            Düzenle
+                                        </a>
+
+                                        <form asp-action="Delete"
+                                              asp-route-id="@record.Id"
+                                              method="post"
+                                              onsubmit="return confirm('Aşı kaydını silmek istiyor musunuz?');">
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                Sil
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            @if (!Model.Any())
+            {
+                <p class="text-center text-muted my-4">
+                    Henüz aşı kaydı bulunmuyor.
+                </p>
+            }
+        </div>
+
+        <a asp-controller="Pet"
+           asp-action="Index"
+           class="btn btn-manus-outline mt-3">
+            Evcil Hayvanlarıma Dön
+        </a>
+
+    </div>
+</section>

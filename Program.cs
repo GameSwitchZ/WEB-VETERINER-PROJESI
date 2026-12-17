@@ -2,7 +2,13 @@
 using VeterinerKlinikTakip.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-
+using VeterinerKlinikTakip.Mcp;
+using VeterinerKlinikTakip.Security;
+using VeterinerKlinikTakip.Services;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
+using ModelContextProtocol.AspNetCore;
+using ModelContextProtocol.Server;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +26,30 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddDefaultTokenProviders();
+
+// Ortak servisler
+builder.Services.AddScoped<AppointmentService>();
+builder.Services.AddScoped<VaccinationService>();
+
+// MCP için Bearer token doğrulaması
+builder.Services
+    .AddAuthentication()
+    .AddScheme<AuthenticationSchemeOptions, McpTokenAuthenticationHandler>(
+        "McpBearer",
+        options => { }
+    );
+
+builder.Services.AddAuthorization();
+
+// MCP HTTP sunucusu
+builder.Services
+    .AddMcpServer()
+    .WithHttpTransport(options =>
+    {
+        options.SessionMode = HttpServerSessionMode.Stateless;
+    })
+    .AddAuthorizationFilters()
+    .WithTools<ManusVetMcpTools>();
 
 // Giriş ve erişim reddi yönlendirmeleri
 builder.Services.ConfigureApplicationCookie(options =>
@@ -71,5 +101,12 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+
+// MCP Streamable HTTP endpoint
+app.MapMcp("/mcp")
+    .RequireAuthorization(new AuthorizeAttribute
+    {
+        AuthenticationSchemes = "McpBearer"
+    });
 
 app.Run();

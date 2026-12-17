@@ -90,6 +90,9 @@ namespace VeterinerKlinikTakip.Controllers
                 Email = model.Email,
                 PhoneNumber = model.PhoneNumber,
                 Specialization = model.Specialization,
+                WorkingDays = model.WorkingDays,
+                StartTime = model.StartTime,
+                EndTime = model.EndTime,
                 ClinicId = model.ClinicId
             };
 
@@ -122,6 +125,9 @@ namespace VeterinerKlinikTakip.Controllers
                 Email = veterinarian.Email,
                 PhoneNumber = veterinarian.PhoneNumber,
                 Specialization = veterinarian.Specialization,
+                WorkingDays = veterinarian.WorkingDays,
+                StartTime = veterinarian.StartTime,
+                EndTime = veterinarian.EndTime,
                 ClinicId = veterinarian.ClinicId
             };
 
@@ -167,6 +173,9 @@ namespace VeterinerKlinikTakip.Controllers
             veterinarian.Email = model.Email;
             veterinarian.PhoneNumber = model.PhoneNumber;
             veterinarian.Specialization = model.Specialization;
+            veterinarian.WorkingDays = model.WorkingDays;
+            veterinarian.StartTime = model.StartTime;
+            veterinarian.EndTime = model.EndTime;
             veterinarian.ClinicId = model.ClinicId;
 
             await _context.SaveChangesAsync();

@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "manusvet": {
+      "type": "http",
+      "url": "http://localhost:5294/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MANUSVET_MCP_TOKEN}"
+      },
+      "tools": [
+        "get_available_slots",
+        "get_vaccination_schedule",
+        "create_appointment"
+      ]
+    }
+  }
+}
+

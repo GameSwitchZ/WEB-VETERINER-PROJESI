@@ -1,4 +1,4 @@
-﻿
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -11,13 +11,16 @@ namespace VeterinerKlinikTakip.Controllers
     {
         private readonly UserManager<IdentityUser> _userManager;
         private readonly SignInManager<IdentityUser> _signInManager;
+        private readonly ApplicationDbContext _context;
 
         public AccountController(
-            UserManager<IdentityUser> userManager,
-            SignInManager<IdentityUser> signInManager)
+        UserManager<IdentityUser> userManager,
+        SignInManager<IdentityUser> signInManager,
+        ApplicationDbContext context)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _context = context;
         }
 
         // Kayıt sayfası
@@ -81,14 +84,22 @@ namespace VeterinerKlinikTakip.Controllers
             }
 
             // Yeni kullanıcıya Member rolünü ata
+            // Admin tarafından önceden veteriner olarak tanımlanmış mı?
+            var isVeterinarian = await _context.Veterinarians
+                .AnyAsync(v => v.Email.ToLower() == email.ToLower());
+
+            // Veteriner değilse Member rolü ver.
+            string roleName = isVeterinarian
+                ? ApplicationRoles.Veterinarian
+                : ApplicationRoles.Member;
+
             var roleResult = await _userManager.AddToRoleAsync(
                 user,
-                ApplicationRoles.Member
+                roleName
             );
 
             if (!roleResult.Succeeded)
             {
-                // Rol ataması başarısız olursa kullanıcıyı sil
                 await _userManager.DeleteAsync(user);
 
                 foreach (var error in roleResult.Errors)

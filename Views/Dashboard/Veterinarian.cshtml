@@ -5,14 +5,35 @@
 <section class="role-dashboard-section">
     <div class="container">
         <div class="role-dashboard-card">
+
             <span class="section-kicker">MANUSVET VETERİNER</span>
             <div class="role-dashboard-icon">🩺</div>
+
             <h1>Veteriner Paneline Hoş Geldiniz</h1>
+
             <p>
-                Randevularınızı, hasta bilgilerini ve muayene
-                notlarınızı bu panel üzerinden yönetebileceksiniz.
+                Size atanmış randevuları ve muayene notlarını
+                bu panelden yönetebilirsiniz.
             </p>
+
+            <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+
+                <a asp-controller="Appointment"
+                   asp-action="Index"
+                   class="btn btn-manus-primary">
+                    Randevularım
+                </a>
+
+                <a asp-controller="VetNote"
+                   asp-action="Index"
+                   class="btn btn-manus-outline">
+                    Muayene Notları
+                </a>
+
+            </div>
+
             <span class="role-label">VETERINARIAN</span>
+
         </div>
     </div>
 </section>

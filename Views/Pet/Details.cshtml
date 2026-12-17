@@ -52,7 +52,12 @@
                    class="btn btn-manus-primary">
                     Bilgileri Düzenle
                 </a>
-
+                <a asp-controller="Vaccination"
+                   asp-action="Index"
+                   asp-route-petId="@Model.Id"
+                   class="btn btn-manus-outline">
+                    Aşı Takvimini Görüntüle
+                </a>
                 <a asp-action="Index"
                    class="btn btn-manus-outline">
                     Listeye Dön
