@@ -2,7 +2,7 @@
   "mcpServers": {
     "manusvet": {
       "type": "http",
-      "url": "http://localhost:5294/mcp",
+      "url": "https://localhost:7104/mcp",
       "headers": {
         "Authorization": "Bearer ${MANUSVET_MCP_TOKEN}"
       },

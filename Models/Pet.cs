@@ -24,7 +24,8 @@ namespace VeterinerKlinikTakip.Models
         [StringLength(20)]
         public string? Gender { get; set; }
 
-        [Range(typeof(decimal), "0.01", "300")]
+        [Range(typeof(decimal), "0.01", "300",
+        ParseLimitsInInvariantCulture = true)]
         public decimal? WeightKg { get; set; }
 
         public int OwnerId { get; set; }

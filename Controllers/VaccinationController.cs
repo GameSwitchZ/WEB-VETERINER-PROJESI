@@ -27,6 +27,36 @@ namespace VeterinerKlinikTakip.Controllers
             _userManager = userManager;
             _vaccinationService = vaccinationService;
         }
+
+        // Admin ve veterinerlerin erişebildiği hayvan listesi.
+        [Authorize(Roles = "Admin,Veterinarian")]
+        public async Task<IActionResult> Pets()
+        {
+            var query = _context.Pets
+                .Include(p => p.Owner)
+                .AsNoTracking()
+                .AsQueryable();
+
+            // Veteriner yalnızca kendisiyle ilişkili hayvanları görebilir.
+            if (User.IsInRole(ApplicationRoles.Veterinarian))
+            {
+                string? email = User.Identity?.Name;
+
+                query = query.Where(p =>
+                    _context.Appointments.Any(a =>
+                        a.PetId == p.Id &&
+                        a.Veterinarian.Email == email
+                    )
+                );
+            }
+
+            var pets = await query
+                .OrderBy(p => p.Name)
+                .ToListAsync();
+
+            return View(pets);
+        }
+
         public async Task<IActionResult> Index(int petId)
         {
             var pet = await GetAccessiblePetAsync(petId);

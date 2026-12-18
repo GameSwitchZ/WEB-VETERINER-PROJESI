@@ -1,0 +1,59 @@
+﻿@model IEnumerable<VeterinerKlinikTakip.Models.Clinic>
+
+@{
+    ViewData["Title"] = "İletişim";
+}
+
+<section class="services-section">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-kicker">MANUSVET</span>
+            <h2>İletişim</h2>
+            <p>Kliniğimizin iletişim ve adres bilgileri.</p>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var clinic in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card h-100">
+
+                        <div class="service-icon">📍</div>
+
+                        <h3>@clinic.Name</h3>
+
+                        <p>
+                            <strong>Adres:</strong>
+                            @clinic.Address
+                        </p>
+
+                        <p>
+                            <strong>Telefon:</strong>
+                            @clinic.PhoneNumber
+                        </p>
+
+                        <p>
+                            <strong>E-posta:</strong>
+                            @(clinic.Email ?? "Belirtilmemiş")
+                        </p>
+
+                        <p>
+                            <strong>Çalışma Saatleri:</strong>
+                            @(clinic.OpeningHours ?? "Belirtilmemiş")
+                        </p>
+
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="account-card text-center">
+                Henüz klinik iletişim bilgisi eklenmemiş.
+            </div>
+        }
+
+    </div>
+</section>

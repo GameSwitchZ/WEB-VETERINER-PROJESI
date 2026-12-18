@@ -1,0 +1,58 @@
+﻿@model IEnumerable<VeterinerKlinikTakip.Models.ClinicService>
+
+@{
+    ViewData["Title"] = "Hizmetlerimiz";
+}
+
+<section class="services-section">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-kicker">MANUSVET</span>
+            <h2>Hizmetlerimiz</h2>
+            <p>Dostlarımız için sunduğumuz veterinerlik hizmetleri.</p>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var service in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card h-100">
+                        <div class="service-icon">🐾</div>
+                        <h3>@service.Name</h3>
+                        <p>@service.Description</p>
+
+                        <p>
+                            <strong>Ücret:</strong>
+                            @service.Price.ToString("N2") TL
+                        </p>
+
+                        <p>
+                            <strong>Süre:</strong>
+                            @service.DurationMinutes dakika
+                        </p>
+
+                        <p>
+                            <strong>Klinik:</strong>
+                            @service.Clinic.Name
+                        </p>
+
+                        <a asp-controller="Account"
+                           asp-action="Login"
+                           class="btn btn-manus-primary">
+                            Giriş Yapıp Randevu Al
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="account-card text-center">
+                Henüz sisteme hizmet kaydı eklenmemiş.
+            </div>
+        }
+
+    </div>
+</section>

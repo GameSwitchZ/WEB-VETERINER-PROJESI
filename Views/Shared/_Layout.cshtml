@@ -39,27 +39,26 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="#hizmetler">
+                            <a class="nav-link"
+                               asp-controller="ClinicService"
+                               asp-action="PublicIndex">
                                 Hizmetlerimiz
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="#veterinerler">
-                                Veterinerlerimiz
+                            <a class="nav-link"
+                               asp-controller="Veterinarian"
+                               asp-action="PublicIndex">
+                                Veterinerler
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="#iletisim">
+                            <a class="nav-link"
+                               asp-controller="Clinic"
+                               asp-action="PublicIndex">
                                 İletişim
-                            </a>
-                        </li>
-
-                        <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
-                            <a class="btn btn-success px-4"
-                               href="#randevu">
-                                Randevu Al
                             </a>
                         </li>
 

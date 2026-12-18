@@ -1,0 +1,51 @@
+﻿@model IEnumerable<VeterinerKlinikTakip.Models.Pet>
+
+@{
+    ViewData["Title"] = "Aşı Kaydı Yönetimi";
+}
+
+<section class="services-section">
+    <div class="container">
+
+        <span class="section-kicker">MANUSVET SAĞLIK YÖNETİMİ</span>
+        <h1 class="fw-bold mb-4">Evcil Hayvanlar</h1>
+
+        <div class="row g-4">
+            @foreach (var pet in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card h-100">
+
+                        <div class="service-icon">🐾</div>
+
+                        <h3>@pet.Name</h3>
+
+                        <p>
+                            <strong>Tür:</strong> @pet.Species
+                        </p>
+
+                        <p>
+                            <strong>Sahibi:</strong>
+                            @pet.Owner.FirstName @pet.Owner.LastName
+                        </p>
+
+                        <a asp-action="Index"
+                           asp-route-petId="@pet.Id"
+                           class="btn btn-manus-primary">
+                            Aşı Kayıtlarını Gör
+                        </a>
+
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="account-card text-center mt-4">
+                Henüz erişilebilir evcil hayvan bulunmuyor.
+            </div>
+        }
+
+    </div>
+</section>

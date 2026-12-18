@@ -1,0 +1,51 @@
+﻿@model IEnumerable<VeterinerKlinikTakip.Models.Veterinarian>
+
+@{
+    ViewData["Title"] = "Veteriner Hekimlerimiz";
+}
+
+<section class="services-section">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-kicker">MANUSVET EKİBİ</span>
+            <h2>Veteriner Hekimlerimiz</h2>
+            <p>Kliniğimizde görev yapan veteriner hekimler.</p>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var vet in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card h-100">
+
+                        <div class="service-icon">🩺</div>
+
+                        <h3>
+                            @vet.FirstName @vet.LastName
+                        </h3>
+
+                        <p>
+                            <strong>Uzmanlık:</strong>
+                            @(vet.Specialization ?? "Belirtilmemiş")
+                        </p>
+
+                        <p>
+                            <strong>Klinik:</strong>
+                            @vet.Clinic.Name
+                        </p>
+
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="account-card text-center">
+                Henüz veteriner hekim kaydı bulunmuyor.
+            </div>
+        }
+
+    </div>
+</section>

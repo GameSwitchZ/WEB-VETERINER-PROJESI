@@ -762,3 +762,16 @@ body {
             width: 100%;
         }
 }
+/* Ana sayfa hizmet kartı bağlantıları */
+
+.service-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+    .service-card-link:hover {
+        color: inherit;
+        text-decoration: none;
+    }

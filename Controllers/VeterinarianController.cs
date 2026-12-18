@@ -31,7 +31,17 @@ namespace VeterinerKlinikTakip.Controllers
                 "Name"
             );
         }
+        [AllowAnonymous]
+        public async Task<IActionResult> PublicIndex()
+        {
+            var veterinarians = await _context.Veterinarians
+                .Include(v => v.Clinic)
+                .AsNoTracking()
+                .OrderBy(v => v.FirstName)
+                .ToListAsync();
 
+            return View(veterinarians);
+        }
         public async Task<IActionResult> Index()
         {
             var veterinarians = await _context.Veterinarians

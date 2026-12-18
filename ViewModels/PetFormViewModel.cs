@@ -28,7 +28,8 @@ namespace VeterinerKlinikTakip.ViewModels
         public string? Gender { get; set; }
 
         [Range(typeof(decimal), "0.01", "300",
-            ErrorMessage = "Kilo 0.01 ile 300 kg arasında olmalıdır.")]
+        ParseLimitsInInvariantCulture = true,
+        ErrorMessage = "Kilo 0.01 ile 300 kg arasında olmalıdır.")]
         [Display(Name = "Kilo (kg)")]
         public decimal? WeightKg { get; set; }
     }
